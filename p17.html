@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Clock</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+            font-family:Arial, Helvetica, sans-serif;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .clock{
+            background:#fff;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+            text-align:center;
+            width:420px;
+        }
+
+        h1{
+            color:#2c3e50;
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#3498db;
+            color:white;
+            padding:10px;
+            font-size:18px;
+        }
+
+        td{
+            padding:12px;
+            font-size:22px;
+            font-weight:bold;
+            color:#2c3e50;
+            border-bottom:1px solid #ddd;
+        }
+
+        .time{
+            margin-top:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="clock">
+
+    <h1>🕒 Digital Clock</h1>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Month</th>
+            <th>Year</th>
+        </tr>
+
+        <tr>
+            <td id="date"></td>
+            <td id="month"></td>
+            <td id="year"></td>
+        </tr>
+    </table>
+
+    <br>
+
+    <table class="time">
+        <tr>
+            <th>Hours</th>
+            <th>Minutes</th>
+            <th>Seconds</th>
+        </tr>
+
+        <tr>
+            <td id="hour"></td>
+            <td id="minute"></td>
+            <td id="second"></td>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+    function clock(){
+
+        var d = new Date();
+
+        $("#date").text(d.getDate());
+
+        $("#month").text(d.getMonth()+1);
+
+        $("#year").text(d.getFullYear());
+
+        $("#hour").text(String(d.getHours()).padStart(2,'0'));
+
+        $("#minute").text(String(d.getMinutes()).padStart(2,'0'));
+
+        $("#second").text(String(d.getSeconds()).padStart(2,'0'));
+
+    }
+
+    clock();
+
+    setInterval(clock,1000);
+
+});
+
+</script>
+
+</body>
+</html>

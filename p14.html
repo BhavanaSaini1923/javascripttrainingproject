@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Chaining, Add Class & Remove Class</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        #box{
+            width:150px;
+            height:150px;
+            background-color:lightblue;
+            margin-top:20px;
+        }
+
+        /* Class for Add Class */
+        .myClass{
+            border:5px solid green;
+            border-radius:20px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin:5px;
+            font-size:16px;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="start">Start Chains of Method</button>
+    <button id="border">Add Border</button>
+    <button id="addClass">Add Class</button>
+    <button id="removeClass">Remove Class</button>
+
+    <br><br>
+
+    <div id="box"></div>
+
+    <script>
+    $(document).ready(function(){
+
+        // Chaining of Methods
+        $("#start").click(function(){
+
+            $("#box")
+                .stop(true, true)
+                .show(5000)
+                .hide(2000)
+                .slideDown(5000)
+                .slideUp(2000);
+
+        });
+
+        // Add Border
+        $("#border").click(function(){
+
+            $("#box").css("border","5px solid blue");
+
+        });
+
+        // Add Class
+        $("#addClass").click(function(){
+
+            $("#box").addClass("myClass");
+
+        });
+
+        // Remove Class
+        $("#removeClass").click(function(){
+
+            $("#box").removeClass("myClass");
+
+        });
+
+    });
+    </script>
+
+
+</body>
+</html>

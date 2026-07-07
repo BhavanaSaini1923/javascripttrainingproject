@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquey-4.0.0.min.js"></script>
+    <style>
+        .cls{
+            width: 200px;
+            height: 100px;  
+            background-color: yellowgreen;
+            text-align: center;
+            line-height: 100px;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="cls"></div>
+    <br></br>
+    <button id="ani">Animate</button>
+
+</body>
+<script>
+    $(document).ready(function() {
+        $("#ani").click(function() {
+            $(".cls").animate({left: '250px'},2000);
+
+        });
+        $("#ani").click(function() {
+            $(".cls").stop();
+
+        });     
+    });
+</script>
+</html>

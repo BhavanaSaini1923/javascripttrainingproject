@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    
+    <div class="cls" id="ab">Click me</div>
+    <style>
+        .cls{
+            width: 200px;
+            height: 100px;  
+            background-color: yellowgreen;
+            text-align: center;
+            line-height: 100px;
+            position: relative;
+        }
+    </style>
+</body>
+<script>
+    $(document).ready(function() {
+        $("#ab").click(function() {
+            $('.cls').css({'border':'2px solid red','background-color':'yellow','color':'blue'});
+        });
+
+    });
+</script>
+</html>

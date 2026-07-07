@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Withdrawal Checker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#eef3f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:420px;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#008cff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#006fd6;
+}
+
+#result{
+    margin-top:20px;
+    padding:12px;
+    text-align:center;
+    border-radius:5px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Bank Withdrawal Checker</h2>
+
+<label>Current Balance (₹)</label>
+<input type="number" id="balance" value="10000">
+
+<label>Withdrawal Amount (₹)</label>
+<input type="number" id="amount" value="5000">
+
+<label>Account Type</label>
+<select id="account">
+<option value="Premium">Premium</option>
+<option value="Savings">Savings</option>
+<option value="Current">Current</option>
+</select>
+
+<button onclick="withdraw()">Check Withdrawal</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function withdraw(){
+
+let balance=parseFloat(document.getElementById("balance").value);
+let amount=parseFloat(document.getElementById("amount").value);
+let account=document.getElementById("account").value;
+
+let minBalance=1000;
+
+if(account=="Premium"){
+    minBalance=0;
+}
+else if(account=="Savings"){
+    minBalance=1000;
+}
+else{
+    minBalance=500;
+}
+
+let result=document.getElementById("result");
+
+if(amount<=0){
+    result.style.background="#ffd6d6";
+    result.style.color="red";
+    result.innerHTML="❌ Enter valid amount";
+}
+else if(balance-amount<minBalance){
+    result.style.background="#ffd6d6";
+    result.style.color="red";
+    result.innerHTML="❌ Withdrawal Denied! Minimum Balance ₹"+minBalance+" required.";
+}
+else{
+    let newBalance=balance-amount;
+    result.style.background="#d4edda";
+    result.style.color="green";
+    result.innerHTML="✅ Withdrawn ₹"+amount+" Balance: ₹"+newBalance;
+}
+
+}
+
+</script>
+
+</body>
+</html>

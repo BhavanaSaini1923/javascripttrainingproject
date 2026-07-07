@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+
+<style>
+body{
+    font-family:Arial;
+    text-align:center;
+    margin-top:50px;
+}
+.calculator{
+    width:250px;
+    margin:auto;
+    border:2px solid black;
+    padding:10px;
+}
+input{
+    width:220px;
+    height:40px;
+    font-size:20px;
+    margin-bottom:10px;
+    text-align:right;
+}
+button{
+    width:50px;
+    height:50px;
+    font-size:18px;
+    margin:3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+<input type="text" id="result" readonly><br>
+
+<button onclick="clr()">C</button>
+<button onclick="display('/')">/</button>
+<button onclick="display('')"></button>
+<button onclick="display('-')">-</button><br>
+
+<button onclick="display('7')">7</button>
+<button onclick="display('8')">8</button>
+<button onclick="display('9')">9</button>
+<button onclick="display('+')">+</button><br>
+
+<button onclick="display('4')">4</button>
+<button onclick="display('5')">5</button>
+<button onclick="display('6')">6</button>
+<button onclick="display('.')">.</button><br>
+
+<button onclick="display('1')">1</button>
+<button onclick="display('2')">2</button>
+<button onclick="display('3')">3</button>
+<button onclick="calculate()">=</button><br>
+
+<button onclick="display('0')" style="width:220px;">0</button>
+
+</div>
+
+<script>
+function display(value){
+    document.getElementById("result").value += value;
+}
+
+function clr(){
+    document.getElementById("result").value = "";
+}
+
+function calculate(){
+    var x = document.getElementById("result").value;
+    document.getElementById("result").value = eval(x);
+}
+</script>
+
+</body>
+</html>

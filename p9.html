@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+   <button id="s">show </button>
+   <button id="h">hide </button>
+   <button id="t">toggle </button>
+   <button id="f">fadeIn </button>
+   <button id="fo">fadeOut </button>
+   <button id="sl">slideUp </button>
+   <button id="sl1">slideDown </button>
+   <button id="s l2">slideToggle </button>
+   <button id="a">animate </button>
+    <br></br>
+    <div id="box" style="width: 200px; height: 100px; background-color:yellowgreen; text-align: center; line-height: 100px;">hello query</div>
+     <script>
+          $(document).ready(function() {
+                $("#s").click(function() {
+                 $("h1").show();
+                });
+                $("#h").click(function() {
+                 $("h1").hide();
+                });
+                $("#t").click(function() {
+                 $("h1").toggle();
+                });
+                $("#f").click(function() {
+                 $("h1").fadeIn();
+                });
+                $("#fo").click(function() {
+                 $("h1").fadeOut();
+                });
+                $("#sl").click(function() {
+                 $("h1").slideUp();
+                });
+                $("#sl1").click(function() {
+                 $("h1").slideDown();
+                });
+                $("#sl2").click(function() {
+                 $("h1").slideToggle();
+                });
+                $("#a").click(function() {
+                 $("h1").animate({opacity: 0.25}, 1000);
+                });
+          });
+     </script>
+</body>
+</html>

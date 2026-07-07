@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table 3 to 9</title>
+</head>
+<body>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <script>
+        document.write("<tr>");
+
+        for(let i = 3; i <= 9; i++) {
+            document.write("<th>Table of " + i + "</th>");
+        }
+
+        document.write("</tr>");
+
+        for(let j = 1; j <= 10; j++) {
+
+            document.write("<tr>");
+
+            for(let i = 3; i <= 9; i++) {
+                document.write("<td>" + i + " × " + j + " = " + (i * j) + "</td>");
+            }
+
+            document.write("</tr>");
+        }
+    </script>
+</table>
+
+</body>
+</html>
